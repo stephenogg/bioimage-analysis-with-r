@@ -118,6 +118,14 @@ jobs:
           git config --global --add safe.directory $(pwd)
         shell: bash
 
+      - name: "Install system libraries for rJava, RBioFormats and EBImage"
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            default-jdk libjpeg-dev libtiff-dev libpng-dev libfftw3-dev libfontconfig1-dev
+          R CMD javareconf
+        shell: bash
+
       - name: "Run Container and Build Site"
         id: build-and-deploy
         uses: carpentries/actions/build-and-deploy@v1
