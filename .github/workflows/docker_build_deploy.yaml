@@ -131,7 +131,9 @@ jobs:
         uses: carpentries/actions/build-and-deploy@v1
         with:
           reset: ${{ vars.BUILD_RESET || github.event.inputs.reset || 'false' }}
-          skip-manage-deps: ${{ github.event.inputs.force-skip-manage-deps == 'true' || contains(needs.preflight.outputs.dependency-image-ref, '-deps:') }}
+          skip-manage-deps: ${{ github.event.inputs.force-skip-manage-deps == 'true' }}
+          
+          # || contains(needs.preflight.outputs.dependency-image-ref, '-deps:') }}
           lang-code: ${{ vars.LANG_CODE || '' }}
 
   update-container-version:
